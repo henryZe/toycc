@@ -54,6 +54,14 @@ int main()
 	ASSERT(1, g40==1.5);
 	ASSERT(1, g41==11);
 
+	// Static initialization forces compile-time evaluation of floating comparisons.
+	ASSERT(1, ({ static int x = 0.25 < 0.75; x; }));
+	ASSERT(0, ({ static int x = 0.75 <= 0.25; x; }));
+	ASSERT(1, ({ static int x = -0.25f > -0.75f; x; }));
+	ASSERT(0, ({ static int x = -0.75f >= -0.25f; x; }));
+	ASSERT(0, ({ static int x = 0.5 == 0; x; }));
+	ASSERT(1, ({ static int x = -0.5 != 0; x; }));
+
 	pass();
 	return 0;
 }
