@@ -19,6 +19,9 @@ int main()
 	ASSERT(0, (long)-2 > -1);
 	ASSERT(0, (long)-2 >= -1);
 
+	ASSERT(1, ({ unsigned x = 0x7fffffffU; x + 1U == 0x80000000UL; }));
+	ASSERT(1, ({ unsigned x = 0x40000000U; x * 2U == 0x80000000L; }));
+
 	ASSERT(0, 2147483647 + 2147483647 + 2);
 	ASSERT((long)-1, ({ long x; x=-1; x; }));
 

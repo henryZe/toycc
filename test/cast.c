@@ -22,6 +22,11 @@ int main()
 	ASSERT(-1, (int)0xffffffff);
 	ASSERT(0xffffffff, (unsigned)0xffffffff);
 
+	// u32 -> u64
+	ASSERT(1, ({ unsigned x = 0; (unsigned long)(x - 1U) == 0xffffffffUL; }));
+	// u32 -> i64
+	ASSERT(1, ({ unsigned x = 1; (long)(x << 31) == 0x80000000L; }));
+
 	ASSERT(1, -1<1);
 	ASSERT(0, -1<(unsigned)1);
 
