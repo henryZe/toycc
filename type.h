@@ -65,6 +65,7 @@ struct Type *vla_of(struct Type *base, struct Node *expr);
 struct Type *enum_type(void);
 struct Type *struct_type(void);
 
+struct Type *integer_promotion(struct Type *ty);
 void add_type(struct Node *node);
 
 #endif

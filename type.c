@@ -290,6 +290,13 @@ struct Type *struct_type(void)
 	return new_type(TY_STRUCT, 0, 1);
 }
 
+struct Type *integer_promotion(struct Type *ty)
+{
+	if (is_integer(ty) && ty->size < p_ty_int()->size)
+		return p_ty_int();
+	return ty;
+}
+
 static struct Type *get_common_type(struct Type *ty1, struct Type *ty2)
 {
 	if (ty1->base)
@@ -408,7 +415,17 @@ void add_type(struct Node *node)
 	case ND_BITNOT:
 	case ND_SHL:
 	case ND_SHR:
-		node->ty = node->lhs->ty;
+		// Shifts promote each operand independently, not to a common type.
+		node->ty = integer_promotion(node->lhs->ty);
+		if (node->ty != node->lhs->ty)
+			node->lhs = new_cast(node->lhs, node->ty);
+
+		// For ND_SHL and ND_SHR
+		if (node->rhs) {
+			struct Type *ty = integer_promotion(node->rhs->ty);
+			if (ty != node->rhs->ty)
+				node->rhs = new_cast(node->rhs, ty);
+		}
 		break;
 
 	case ND_VAR:

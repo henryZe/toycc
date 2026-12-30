@@ -84,6 +84,15 @@ int main()
 	ASSERT(4, sizeof((int)1));
 	ASSERT(8, sizeof((long)1));
 
+	ASSERT(4, sizeof(+(unsigned char)1));
+	ASSERT(4, sizeof(+(short)1));
+	ASSERT(4, sizeof(~(unsigned char)1));
+	ASSERT(4, sizeof(~(unsigned short)1));
+	ASSERT(4, sizeof((unsigned char)1 << 1));
+	ASSERT(4, sizeof((short)1 >> 1));
+	ASSERT(4, sizeof((unsigned short)1 << 1L));
+	ASSERT(8, sizeof(1L >> (unsigned char)1));
+
 	ASSERT(4, sizeof((char)1 + (char)1));
 	ASSERT(4, sizeof((short)1 + (short)1));
 	ASSERT(4, sizeof(1?2:3));

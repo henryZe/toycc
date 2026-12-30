@@ -761,9 +761,13 @@ static struct Node *labels;
 // 	 | postfix
 static struct Node *unary(struct Token **rest, struct Token *tok)
 {
-	if (equal(tok, "+"))
-		// ignore
-		return cast(rest, tok->next);
+	if (equal(tok, "+")) {
+		struct Node *node = cast(rest, tok->next);
+		add_type(node);
+		if (!is_numeric(node->ty))
+			error_tok(tok, "invalid operand to unary +");
+		return new_cast(node, integer_promotion(node->ty));
+	}
 
 	if (equal(tok, "-"))
 		// depth--
