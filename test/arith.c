@@ -37,6 +37,18 @@ int main()
 	ASSERT(1, ~0UL >= 1UL);
 	ASSERT(0, 1UL >= ~0UL);
 
+	// Compare 32-bit arithmetic results with unsigned values loaded from memory.
+	{
+		unsigned x = 0, y = 0xffffffffU;
+		ASSERT(1, x - 1U <= y);
+		ASSERT(1, y >= x - 1U);
+		ASSERT(1, x - 1U == y);
+		ASSERT(0, y != x - 1U);
+		ASSERT(1, x - 2U < y);
+		ASSERT(1, y > x - 2U);
+		ASSERT(1, y - 0x7fffffffU > 0x7fffffffU);
+	}
+
 	ASSERT(0, 1073741824 * 100 / 100);
 
 	ASSERT(7, ({ int i=2; i+=5; i; }));

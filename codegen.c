@@ -1512,6 +1512,14 @@ static void gen_expr(struct Node *node)
 	gen_expr(node->lhs);
 	pop("a1");
 
+	// RV64 compares all 64 bits. Use the same extension for both 32-bit operands.
+	if (node->lhs->ty->kind == TY_INT &&
+	    (node->kind == ND_EQ || node->kind == ND_NE ||
+	     node->kind == ND_LT || node->kind == ND_LE)) {
+		println("\tsext.w a0, a0");
+		println("\tsext.w a1, a1");
+	}
+
 	const char *suffix;
 	// if type is long or pointer
 	if (node->lhs->ty->kind == TY_LONG || node->lhs->ty->base)
