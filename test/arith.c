@@ -32,6 +32,11 @@ int main()
 	ASSERT(1, 1>=1);
 	ASSERT(0, 1>=2);
 
+	ASSERT(0, ~0UL <= 1UL);
+	ASSERT(1, 1UL <= ~0UL);
+	ASSERT(1, ~0UL >= 1UL);
+	ASSERT(0, 1UL >= ~0UL);
+
 	ASSERT(0, 1073741824 * 100 / 100);
 
 	ASSERT(7, ({ int i=2; i+=5; i; }));
