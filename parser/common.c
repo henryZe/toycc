@@ -46,6 +46,10 @@ static int64_t eval_rval(struct Node *node, const char ***label)
 // n is a positive/negative number.
 // The latter form is accepted only as an initialization
 // expression for a global variable.
+//
+// Since the final memory address of a global variable is
+// unknown at compile time, we must represent it as a symbol
+// plus an offset and let the assembler and linker resolve it.
 int64_t eval2(struct Node *node, const char ***label)
 {
 	add_type(node);
@@ -139,6 +143,15 @@ int64_t eval2(struct Node *node, const char ***label)
 		return eval(node->lhs) || eval(node->rhs);
 
 	case ND_CAST:
+		if (node->ty->kind == TY_BOOL) {
+			if (is_float(node->lhs->ty))
+				return eval_double(node->lhs) != 0;
+
+			const char **symbol = NULL;
+			val = eval2(node->lhs, &symbol);
+			return symbol || val;
+		}
+
 		val = eval2(node->lhs, label);
 
 		if (is_integer(node->ty)) {

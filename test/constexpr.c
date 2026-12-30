@@ -62,6 +62,16 @@ int main()
 	ASSERT(0, ({ static int x = 0.5 == 0; x; }));
 	ASSERT(1, ({ static int x = -0.5 != 0; x; }));
 
+	ASSERT(0, ({ static int x = (_Bool)0; x; }));
+	ASSERT(1, ({ static int x = (_Bool)256; x; }));
+	ASSERT(1, ({ static int x = (_Bool)2; x; }));
+	ASSERT(1, ({ static int x = (_Bool)-1; x; }));
+	ASSERT(0, ({ static int x = (_Bool)-0.0; x; }));
+	ASSERT(1, ({ static int x = (_Bool)0.5f; x; }));
+	ASSERT(1, ({ static int x = (_Bool)-0.5; x; }));
+	ASSERT(0, ({ static int x = (_Bool)(void *)0; x; }));
+	ASSERT(1, ({ static int x = (_Bool)&g40; x; }));
+
 	pass();
 	return 0;
 }
