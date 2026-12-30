@@ -22,6 +22,11 @@ int main()
 	ASSERT(16, sizeof(int[4]));
 	ASSERT(48, sizeof(int[3][4]));
 
+	ASSERT(4, ({ int a[3]; sizeof(*a); }));
+	ASSERT(12, ({ int a[3]; sizeof(*&a); }));
+	ASSERT(12, ({ int a[2][3]; sizeof(*&a[0]); }));
+	ASSERT(24, ({ int a[2][3]; sizeof(*&a); }));
+
 	ASSERT(8, sizeof(int(**)[4]));
 	ASSERT(16, sizeof(int(**[2])[4]));
 	ASSERT(8, sizeof(int(**(*)[2])[4]));

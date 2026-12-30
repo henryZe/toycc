@@ -450,16 +450,10 @@ void add_type(struct Node *node)
 		node->ty = node->member->ty;
 		break;
 
-	case ND_ADDR: {
-		struct Type *ty = node->lhs->ty;
-
-		if (ty->kind == TY_ARRAY)
-			// &array is the same as (array base *).
-			node->ty = pointer_to(ty->base);
-		else
-			node->ty = pointer_to(ty);
+	case ND_ADDR:
+		node->ty = pointer_to(node->lhs->ty);
 		break;
-	}
+
 	case ND_DEREF:
 		if (!node->lhs->ty->base)
 			error_tok(node->tok, "invalid pointer dereference");

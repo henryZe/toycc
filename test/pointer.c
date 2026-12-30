@@ -16,6 +16,10 @@ int main()
 
 	ASSERT(3, ({ int x[2]; int *y=&x; *y=3; *x; }));
 
+	ASSERT(1, ({ int a[3]; (void *)(&a + 1) == (void *)(a + 3); }));
+	ASSERT(1, ({ int a[2][3]; &a[0] + 1 == &a[1]; }));
+	ASSERT(1, ({ int a[2][3]; (void *)(&a + 1) == (void *)(a + 2); }));
+
 	ASSERT(3, ({ int x[3]; *x=3; *(x+1)=4; *(x+2)=5; *x; }));
 	ASSERT(4, ({ int x[3]; *x=3; *(x+1)=4; *(x+2)=5; *(x+1); }));
 	ASSERT(5, ({ int x[3]; *x=3; *(x+1)=4; *(x+2)=5; *(x+2); }));
