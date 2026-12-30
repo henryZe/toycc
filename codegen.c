@@ -585,32 +585,6 @@ static const char *cast_matrix[CAST_MAX_TYPE][CAST_MAX_TYPE] = {
 	{  F128I8, F128I16, F128I32, F128I64, F128U8, F128U16, F128U32, F128U64, F128F32, F128F64, NULL,    },  // f128
 };
 
-static void cast(struct Type *from, struct Type *to)
-{
-	if (to->kind == TY_VOID)
-		return;
-
-	if (to->kind == TY_BOOL) {
-		println("\tsnez a0, a0");
-		return;
-	}
-
-	int t1 = getTypeId(from);
-	int t2 = getTypeId(to);
-
-	if (cast_matrix[t1][t2]) {
-		debug("cast t1 %d t2 %d", t1, t2);
-
-		if (t1 == F128)
-			pop_ld();
-		println("%s", cast_matrix[t1][t2]);
-		if (t2 == F128)
-			push_ld();
-
-		debug("end cast");
-	}
-}
-
 static void cmp_zero(struct Type *ty)
 {
 	switch (ty->kind) {
@@ -637,6 +611,37 @@ static void cmp_zero(struct Type *ty)
 		break;
 	}
 	return;
+}
+
+static void cast(struct Type *from, struct Type *to)
+{
+	if (to->kind == TY_VOID)
+		return;
+
+	if (to->kind == TY_BOOL) {
+		if (is_float(from)) {
+			cmp_zero(from);
+			println("\tseqz a0, a0");
+		} else {
+			println("\tsnez a0, a0");
+		}
+		return;
+	}
+
+	int t1 = getTypeId(from);
+	int t2 = getTypeId(to);
+
+	if (cast_matrix[t1][t2]) {
+		debug("cast t1 %d t2 %d", t1, t2);
+
+		if (t1 == F128)
+			pop_ld();
+		println("%s", cast_matrix[t1][t2]);
+		if (t2 == F128)
+			push_ld();
+
+		debug("end cast");
+	}
 }
 
 // Structs or unions equal or smaller than 16 bytes are passed

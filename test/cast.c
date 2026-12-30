@@ -60,6 +60,12 @@ int main()
 
 	ASSERT(0, (_Bool)0.0);
 	ASSERT(1, (_Bool)0.1);
+	ASSERT(0, ({ double x = 0.0; (_Bool)x; }));
+	ASSERT(1, ({ double x = -0.5; (_Bool)x; }));
+	ASSERT(0, ({ float x = -0.0f; (_Bool)x; }));
+	ASSERT(1, ({ float x = 0.5f; (_Bool)x; }));
+	ASSERT(0, ({ long double x = 0.0L; (_Bool)x; }));
+	ASSERT(1, ({ long double x = 0.5L; (_Bool)x; }));
 	ASSERT(3, (char)3.0);
 	ASSERT(1000, (short)1000.3);
 	ASSERT(3, (int)3.99);
