@@ -138,19 +138,16 @@ riscv.img:
 # selfhost test-cases
 SELFHOST_ASM := $(patsubst output/test/%, output/selfhost/test/%.s, $(TESTS))
 TEST_QEMU = qemu_script/qemu.sh
-QEMU_LOG = output/qemu_test.log
-QEMU_MONITOR = output/qemu_monitor
+QEMU_TIMEOUT ?= 180s
 
 selfhost_test_asm: selfhost riscv.img
 	@mkdir -p output/selfhost/test output/selfhost/qemu_script
 	@cp qemu_script/run_compile.sh output/selfhost/qemu_script/
 	@cp test/*.[ch] output/selfhost/test/
 	for i in $(SELFHOST_ASM); do echo > $$i; done
-	sh $(TEST_QEMU) output/selfhost &
-	@sleep 1
-	tail -f $(QEMU_LOG) | grep -m 1 "selfhost: test"
-	echo q | nc -U $(QEMU_MONITOR)
-	tail $(QEMU_LOG) | grep -a "selfhost: test OK"
+	timeout -v -k 5s $(QEMU_TIMEOUT) sh $(TEST_QEMU) output/selfhost || { \
+		status=$$?; tail -n 30 output/qemu_test.log; exit $$status; \
+	}
 
 output/selfhost/test/%: test/lib.c selfhost_test_asm
 	$(CROSS_COMPILE)$(CC) $(CROSS_CFLAGS) $@.s $< -o $@
