@@ -8,13 +8,15 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Ubuntu 26.04's RISC-V glibc uses vector instructions that the
+    # Linux 5.17 guest in qemu_files.zip cannot run in user space.
+    runs-on: ubuntu-24.04
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: build env
-      run: sudo apt-get update; sudo apt-get install gcc-riscv64-linux-gnu qemu-user qemu-system-misc
+      run: sudo apt-get update; sudo apt-get install -y gcc-riscv64-linux-gnu qemu-user qemu-system-misc
 
     - name: make clean
       run: make clean
