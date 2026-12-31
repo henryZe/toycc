@@ -507,7 +507,7 @@ static struct Token *append_tokens(struct Token *tok1, struct Token *tok2)
 // Replace file extension
 static const char *replace_extn(const char *tmpl, const char *extn)
 {
-	const char *filename = basename(strdup(tmpl));
+	char *filename = basename(strdup(tmpl));
 	char *dot = strrchr(filename, '.');
 
 	if (dot)
